@@ -1,10 +1,11 @@
 # This file generates the GitHub Actions build matrix.
-# Zephyr 4.1+ requires the ZMK board variant suffix: <board>//zmk
+# Zephyr 4.1+ / ZMK hardware-model-v2: the board is `nice_nano` with the
+# `zmk` variant; revision 2.0.0 (the default) is the nice!nano v2.
 ---
 include:
-  - board: nice_nano_v2//zmk
+  - board: nice_nano//zmk
     shield: corne_left nice_view_adapter nice_view
-  - board: nice_nano_v2//zmk
+  - board: nice_nano//zmk
     shield: corne_right nice_view_adapter nice_view
-  - board: nice_nano_v2//zmk
+  - board: nice_nano//zmk
     shield: settings_reset
