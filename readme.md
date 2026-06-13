@@ -1,22 +1,30 @@
-# urob's zmk-config
+# zmk-config
 
-This is my personal [ZMK firmware](https://github.com/zmkfirmware/zmk/)
-configuration. It consists of a 34-keys base layout that is re-used for various
-boards, including my Corneish Zen and my Planck.
+Personal [ZMK firmware](https://github.com/zmkfirmware/zmk/) configuration for a
+wireless 36-key **Corne** (nice!nano v2 + nice!view), forked from
+[urob/zmk-config](https://github.com/urob/zmk-config) and adapted to my layout.
+The keymap design — and the writeup below — are urob's; credit to him.
 
-This branch is updated for the latest ZMK using Zephyr 3.5. A legacy version
-compatible with Zephyr 3.0 is available
-[here](https://github.com/urob/zmk-config/tree/main-zephyr-3.0).
+It follows urob's current **"v2" modular setup**: upstream
+[ZMK](https://github.com/zmkfirmware/zmk) plus a set of ZMK behavior modules
+pulled in through `config/west.yml` (no git submodule), built for Zephyr 4.1 /
+hardware-model-v2. Build and architecture details live in `CLAUDE.md`.
+
+My customizations on top of urob's base: **CAGS** homerow mods
+(Ctrl / Alt / GUI / Shift — Command sits next to Shift), the Corne 5-column board
+mapping, and a calculator-style `+ - * / =` block on the right hand of the Num
+layer.
 
 ## Highlights
 
-- clean keymap + unicode setup using helper macros from
-  [zmk-nodefree-config](https://github.com/urob/zmk-nodefree-config)
+- clean keymap setup using helper macros from
+  [zmk-helpers](https://github.com/urob/zmk-helpers) (the west-module successor
+  to zmk-nodefree-config)
 - the base keymap and combo setup are independent of the physical location of
-  keys and are re-used for multiple keyboards. The configuration is fit onto
-  larger boards by padding it via a modular structure of "extra keys"
-- ["timeless" homerow mods](#timeless-homerow-mods)
+  keys, mapped onto the Corne in `config/corne.keymap`
+- ["timeless" homerow mods](#timeless-homerow-mods), in **CAGS** order
 - combos replacing the symbol layer
+- calculator-style `+ - * / =` on the right hand of the Num layer
 - smart numbers and smart mouse layers that automatically toggle off when done
 - sticky shift on right thumb, double-tap (or shift + tap)[^1] activates
   caps-word
@@ -26,14 +34,12 @@ compatible with Zephyr 3.0 is available
   !</kbd>
 - <kbd>shift</kbd> + <kbd>space</kbd> morphs into <kbd>dot</kbd> →
   <kbd>space</kbd> → <kbd>sticky-shift</kbd>
-- "Greek" layer for mathematical typesetting (activated as sticky-layer via a
-  combo)
-- modified Github Actions workflow that recognizes git-submodules
-- automated
-  [build-scripts](https://github.com/urob/zmk-config/tree/main/scripts#readme)
-  for local and Docker-based building (independently of VS Code)
-
-![](img/keymap.png)
+- German / Greek characters via leader-key sequences (`config/leader.dtsi`)
+- 5 Bluetooth profiles on the Sys layer (hold Fn + Num): `BT_SEL 0–3` + `BT_CLR`
+  on the left top row, `BT_SEL 4` on the right
+- builds on every push via the official ZMK
+  [`build-user-config`](https://github.com/zmkfirmware/zmk/blob/main/.github/workflows/build-user-config.yml)
+  workflow; local / Docker builds via `scripts/zmk_build.sh` (see `CLAUDE.md`)
 
 ## Timeless homerow mods
 
@@ -103,7 +109,7 @@ syntax, but they are not necessary):
 
 ```C++
 /* use helper macros to define left and right hand keys */
-#include "../zmk-nodefree-config/keypos_def/keypos_36keys.h"                // keyposition helpers
+#include <zmk-helpers/key-labels/36.h>                                   // keyposition helpers
 #define KEYS_L LT0 LT1 LT2 LT3 LT4 LM0 LM1 LM2 LM3 LM4 LB0 LB1 LB2 LB3 LB4  // left-hand keys
 #define KEYS_R RT0 RT1 RT2 RT3 RT4 RM0 RM1 RM2 RM3 RM4 RB0 RB1 RB2 RB3 RB4  // right-hand keys
 #define THUMBS LH2 LH1 LH0 RH0 RH1 RH2                                      // thumb keys
@@ -133,15 +139,19 @@ ZMK_BEHAVIOR(hmr, hold_tap,
 
 ### Required firmware
 
-After a recent round of patches, the above configuration now works with upstream
-ZMK.
+This config builds against **upstream ZMK** (`zmkfirmware/zmk`) — no custom fork.
+The behaviors that once required urob's ZMK fork are now provided by ZMK modules
+(`zmk-helpers`, `zmk-auto-layer`, `zmk-tri-state`, `zmk-adaptive-key`,
+`zmk-leader-key`, `zmk-unicode`), all pinned in `config/west.yml`.
 
-Other parts of my configuration still require a few PRs that aren't yet in
-upstream ZMK. My personal [ZMK fork](https://github.com/urob/zmk) includes all
-PRs needed to compile my configuration. If you prefer to maintain your own fork
-with a custom selection of PRs, you might find this
-[ZMK-centric introduction to Git](https://gist.github.com/urob/68a1e206b2356a01b876ed02d3f542c7)
-helpful.
+### Flashing
+
+Firmware is built in GitHub Actions; download the `firmware` artifact from the
+latest green run. Each half is a nice!nano v2 (board id `nice_nano//zmk`):
+double-tap its reset button to mount the `NICENANO` drive, then drag
+`corne_left.uf2` onto the left half and `corne_right.uf2` onto the right. After a
+large change, flash `settings_reset.uf2` to both halves first to clear BLE bonds,
+then re-pair.
 
 ### Troubleshooting
 
