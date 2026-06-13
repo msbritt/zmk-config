@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Personal [ZMK firmware](https://github.com/zmkfirmware/zmk/) config, forked from
 [urob/zmk-config](https://github.com/urob/zmk-config) and migrated to urob's "v2"
 modular layout (official ZMK + west modules, no git submodules). Targets a
-34-key Corneish Zen on `nice_nano` (HWMv2 / Zephyr 4.1). The keymap is a
+Corne (nice!nano v2 + nice!view, board `nice_nano//zmk`; HWMv2 / Zephyr 4.1). The keymap is a
 cross-board 34-key base layout designed to be padded onto larger boards.
 
 ## Build
@@ -85,7 +85,7 @@ come from `zmk-helpers/key-labels/36.h`.
 - **"Timeless" homerow mods:** `balanced` flavor + `require-prior-idle-ms` +
   positional `hold-trigger-key-positions` + `hold-trigger-on-release`. Defined
   via the `MAKE_HRM` macro (`hml` left, `hmr` right). The lengthy rationale is in
-  `readme.md` — preserve these properties when touching HRMs.
+  `README.md` — preserve these properties when touching HRMs.
 - **Combos overlapping HRMs** must themselves be hold-taps to allow instant mod
   chording — done via the 8-argument `ZMK_COMBO_8` hack in `base.keymap`. Don't
   "simplify" it away.
