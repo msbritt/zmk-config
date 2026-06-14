@@ -1,0 +1,258 @@
+# Corne → Voyager parity (thumbs + mod/layer placement)
+
+**Date:** 2026-06-14
+**Status:** Draft for review
+**Goal:** Make the wireless Corne (nice!nano v2 + nice!view) feel like the wired
+QMK Voyager so switching between the two costs minimal mental shift. The two
+boards already share the same Colemak-DH alpha layout; this change ports the
+Voyager's *thumb keys*, *modifier placement*, and *layer-access scheme* onto the
+Corne. urob's "timeless homerow mods" design is set aside **for now** (the user
+may revert to CAGS-on-homerow later if the timeless HRMs prove preferable).
+
+Source of truth for the Voyager layout: Oryx layout `g7Y34`
+(`https://configure.zsa.io/voyager/layouts/g7Y34/latest/0`), revision titled
+"Switched mouse layer to left hand and while held."
+
+---
+
+## 1. What "match" means — and the two things that can't
+
+The Voyager **inverts** urob's core idea:
+
+- **Mods live off the homerow** (top/bottom rows), as tap/hold mod-taps.
+- **Layers live on the homerow** (`MO` momentary on hold).
+- **Thumbs are flat keys** (Space / sticky-Shift / Return / Backspace).
+
+Two Voyager features physically cannot carry onto a Corne 5-column:
+
+1. **No number row, no 6th (outer) column.** The Voyager's always-on number row
+   (1–5 / 6–0), its outer Esc/Tab column, and the keys that launch Magnet/Gaming
+   all live in space the Corne doesn't have. Numbers on the Corne remain
+   layer-accessed (Number / Nav), as they already are.
+2. **The Corne has 6 thumbs, the Voyager 4.** The four Voyager thumbs map to the
+   four *inner* Corne thumbs; the two *outer* Corne thumbs are spare (decision in
+   §3).
+
+---
+
+## 2. Scope
+
+**In scope (now):**
+- New base layer: mods on top/bottom rows, layer-launches on homerow, flat thumbs.
+- Thumb keys matched to the Voyager (plus the 2 spare-thumb decisions).
+- Seven layers reachable from the homerow holds, with contents ported from the
+  Voyager: **Nav, Symbols, Number, Mouse, Function, Media, iTerm2**.
+
+**Out of scope:**
+- **Gaming layer** — dropped on the Corne.
+- **Magnet layer** — deferred; map later (likely via a combo).
+- Reverting to / keeping urob's CAGS homerow mods (possible future change).
+
+---
+
+## 3. Base layer
+
+```
+ Q    W⌃   F    P⌘   B          J    L⌘   U⌥   Y⌃   '
+ A    R    S    T    G⎈         M⎈   N    E    I    O
+ Z⌥   X    C    D    V          K    H    ,    .    /
+
+       [Esc] [Space] [⇧]   ·   [Return] [Bspc] [Tab]
+```
+
+### 3.1 Modifiers (replicated exactly, including the Voyager's asymmetry)
+
+| Key | Finger | Hold |
+|-----|--------|------|
+| W | L ring (top) | Left Ctrl |
+| P | L index (top) | Left Gui |
+| Z | L pinky (bottom) | Left Alt |
+| G | L inner-index (home) | Meh (Ctrl+Alt+Shift) |
+| L | R index (top) | Right Gui |
+| U | R middle (top) | Right Alt |
+| Y | R ring (top) | Right Ctrl |
+| M | R inner-index (home) | Meh (Ctrl+Alt+Shift) |
+
+Notes:
+- **No Shift on the alphas** — Shift comes only from the thumbs (§3.3). This
+  matches the Voyager exactly.
+- The left/right mod sets are *not* mirror images (left: Ctrl/Gui on top,
+  Alt on bottom; right: Gui/Alt/Ctrl all on top). Replicated as-is.
+- Optional Voyager detail: **Q double-tap → Gui**. Low value; **proposed: skip**
+  (flag if you want it).
+
+### 3.2 Homerow = layer launches (tap = letter, hold = momentary layer)
+
+| Finger | Tap | Hold → layer |
+|--------|-----|--------------|
+| L ring (R) | R | Media |
+| L middle (S) | S | Mouse |
+| L index (T) | T | Number |
+| R index (N) | N | Nav |
+| R middle (E) | E | Symbols |
+| R ring (I) | I | iTerm2 |
+| R pinky (O) | O | Function |
+
+The seven layers we keep map one-to-one onto the seven homerow holds. The two
+inner-index homerow keys (G, M) are Meh mod-holds, not layers (§3.1).
+
+### 3.3 Thumbs
+
+Four inner thumbs = the Voyager's four thumbs; two outer thumbs = spare.
+
+| Corne thumb | Tap | Hold |
+|-------------|-----|------|
+| L-outer (spare) | **Esc** | — |
+| L-mid | Space | — |
+| L-inner | **Shift** (one-shot / sticky) | — |
+| R-inner | Return | Left Shift |
+| R-mid | Backspace | Hyper (all mods) |
+| R-outer (spare) | **Tab** | — |
+
+- Esc/Tab on the spares preserve the Voyager's outer-column Esc/Tab, which the
+  5-col Corne otherwise has nowhere to put. If either misfires from accidental
+  thumb presses, relocate it to a combo (agreed fallback).
+- This **retires** the current Corne thumb behaviors `&smart_mouse` (Mouse now
+  lives on the S-hold) and `&bs_del` (Backspace is the R-mid thumb).
+- L-inner Shift = sticky/one-shot shift (Voyager `OSM MOD_LSFT`). ZMK `&sk LSHFT`
+  is the closest primitive; whether to keep urob's fancier `magic_shift`
+  (sticky+repeat+caps-word) here is an open item (§6).
+
+---
+
+## 4. Hold-tap strategy
+
+Almost every non-thumb key on the home row (layer-hold) and the eight mod keys
+(mod-hold) become hold-taps. This is a structural change to `base.keymap`:
+
+- urob's `MAKE_HRM` macro is built for homerow **mods**; here the homerow holds
+  are **layers**. So define a layer hold-tap (`&lt`-style) for the homerow, and a
+  mod hold-tap for the off-homerow mod keys.
+- **Proposed flavor:** reuse urob's tuned hold-tap settings (`balanced`,
+  `require-prior-idle-ms`, positional `hold-trigger-key-positions`,
+  `hold-trigger-on-release`) rather than QMK-default timing, because they are
+  proven on this firmware and reduce misfires. This is a *feel* deviation from
+  the Voyager's QMK defaults but should be strictly better; flag if you'd rather
+  match QMK timing literally. (Open item §6.)
+- Mods on the **top/bottom alpha rows** are more roll-prone than homerow; the
+  positional `hold-trigger-key-positions` tuning matters more here.
+
+---
+
+## 5. Layer contents (ported from the Voyager)
+
+Codes below are translated to ZMK. `·` = transparent. Grids are the Corne's
+5-col alpha block (left top/home/bottom, then right) plus the 4 inner thumbs.
+
+### 5.1 Nav (R index hold)
+```
+ PG_UP  HOME   UP     END    INS         MINUS  N7     N8     N9     SLASH
+ PG_DN  LEFT   DOWN   RIGHT  CAPS_WD     PLUS   ·      N5     N6     ·
+ UNDO   CUT    COPY   PASTE  ·           EQUAL  N1     N2     N3     DOT
+                    thumbs: Space ·  ·  N0
+```
+- Left = nav/edit cluster (arrows, Home/End/PgUp/PgDn/Ins, Undo/Cut/Copy/Paste
+  as `LG(Z/X/C/V)`), `CAPS_WD` = caps-word toggle (Voyager `CW_TOGG`).
+- Right = numpad — **note this duplicates the Number layer** (§6).
+
+### 5.2 Symbols (R middle hold) — *new layer; Corne currently uses combos*
+```
+ AT     GRAVE  LPAR   RPAR   MINUS       PG_UP  HOME   UP     END    ·
+ DLLR   PIPE   LBKT   RBKT   BSLH        PG_DN  LEFT   ·      RIGHT  ·
+ ·      TILDE  LBRC   RBRC   EQUAL       ·      HYP(TAB) HYP(TAB) ·   ·
+                    thumbs: ·  ·  ·  ·
+```
+- Left = symbol block. Right = a second nav cluster + two Hyper+Tab keys
+  (app/window switching). urob's combo-based symbols still exist; having a real
+  Symbols layer is additive (open item §6 — keep combos too, or retire some?).
+
+### 5.3 Number (L index hold)
+```
+ ·      ·      ·      ·      ·           MINUS  N7     N8     N9     SLASH
+ ·      ·      ·      ·      ·           EQUAL  N4     N5     N6     STAR
+ ·      ·      ·      ·      ·           DOT    N1     N2     N3     ·
+                    thumbs: ·  ·  ·  N0
+```
+- Right-hand numpad with operators. Left blank.
+
+### 5.4 Mouse (L middle hold) — maps to existing `mouse.dtsi`
+```
+ ·      ·      ·      ·      ·           ·      WH_DN  MS_UP  WH_UP  ·
+ ·      ACC2   ·      ACC0   ·           ·      MS_LT  MS_DN  MS_RT  ·
+ ·      ·      ·      ·      ·           ·      WH_LT  ·      WH_RT  ·
+                    thumbs: ·  ·  LCLK  RCLK
+```
+- Movement on right, wheel around it, accel toggles (ACC0/ACC2) on left home,
+  clicks on the two inner thumbs. Uses existing `U_MS_*` / `U_WH_*` defs.
+
+### 5.5 Function (O pinky hold)
+```
+ ·      F7⌃    F8     F9     ·           ·      ·      ·      ·      ·
+ ·      F4     F5     F6     ·           ·      ·      ·      ·      ·
+ ·      F1     F2     F3     ·           ·      ·      ·      ·      ·
+                    thumbs: ·  ·  ·  ·
+```
+- Left-hand F1–F9 (F7 carries a Ctrl hold on the Voyager — minor; keep or drop).
+
+### 5.6 Media (L-ring "R" hold) — **RGB keys dropped (nice!view, not RGB)**
+```
+ ·      ·      ·      ·      ·           ·      [RGB]  [RGB]  [RGB]  [RGB]
+ ·      ·      ·      ·      ·           VOL_DN PREV   PL/PS  NEXT   VOL_UP
+ ·      ·      ·      ·      ·           ·      ·      ·      ·      ·
+                    thumbs: ·  ·  ·  ·
+```
+- The Voyager top row here is RGB underglow control — **the Corne has no RGB**
+  (nice!view e-paper), so those keys are omitted. The useful row is
+  volume + media transport (`C_VOL_DN/UP`, `C_PREV`, `C_PP`, `C_NEXT`).
+
+### 5.7 iTerm2 (R-ring "I" hold) — terminal pane navigation
+```
+ ·      ·      HYP(UP) ·     ·           ·      ·      ·      ·      ·
+ ·      HYP(LFT) HYP(DN) HYP(RGT) ·      ·      ·      ·      ·      ·
+ ·      ·      ·      ·      ·           ·      ·      ·      ·      ·
+                    thumbs: ·  ·  ·  ·
+```
+- Four keys: Hyper + arrows = iTerm2 pane movement
+  (`&kp LS(LC(LA(LG(LEFT))))` etc.). Tiny but high-value per the user.
+
+---
+
+## 6. Open items for review
+
+1. **Sticky shift primitive** — plain `&sk LSHFT` (literal Voyager match) vs keep
+   urob's `magic_shift` (sticky + repeat + caps-word) on the L-inner thumb.
+2. **Hold-tap timing** — urob's tuned settings (recommended) vs literal QMK
+   defaults for closest Voyager feel.
+3. **Nav numpad vs Number layer** — Nav's right hand duplicates Number. Port
+   faithfully (both have it) or strip the numpad from Nav?
+4. **Symbols layer vs existing combos** — `combos.dtsi` already provides symbols.
+   Add the Symbols layer alongside (redundant but matches Voyager), or
+   consolidate?
+5. **Function F7-Ctrl** and **Q double-tap-Gui** — minor Voyager details; keep or
+   drop.
+6. **SYS layer** — urob reaches bootloader/BT/reset via a conditional SYS layer.
+   The Voyager scheme has no equivalent. Keep urob's SYS (and how is it reached
+   once thumbs are flat)? Proposed: keep a SYS layer, reached by a combo or a
+   conditional-layer of two homerow holds. **Needs a decision.**
+
+---
+
+## 7. Files touched
+
+- `config/base.keymap` — the bulk: new base layer, hold-tap definitions, the
+  seven layers' contents, thumb bindings. Remove orphaned `&smart_mouse` /
+  `&bs_del` base usage.
+- `config/corne.keymap` — `ZMK_BASE_LAYER` macro maps logical groups → physical
+  layout and injects the 2 spare thumbs (Esc/Tab) instead of
+  `&smart_mouse`/`&bs_del`.
+- `config/combos.dtsi` — only if Symbols/SYS decisions (§6) change combos; may
+  also host the deferred Magnet and a SYS trigger.
+- `config/corne.conf` — unchanged unless combo maxes shift.
+- `config/mouse.dtsi`, `config/leader.dtsi` — likely unchanged.
+
+## 8. Verification
+
+No unit tests exist for the firmware. Verification = a clean build:
+`scripts/zmk_build.sh -b nice_nano//zmk -- -p` (local) or the GitHub Actions
+build on push. A successful `.uf2` for `corne_left` + `corne_right` is the bar.
+Functional check is manual on-keyboard (thumbs, each homerow layer hold).
