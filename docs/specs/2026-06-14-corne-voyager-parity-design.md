@@ -155,16 +155,22 @@ Codes below are translated to ZMK. `·` = transparent. Grids are the Corne's
   as `LG(Z/X/C/V)`), `CAPS_WD` = caps-word toggle (Voyager `CW_TOGG`).
 - Right = numpad — **note this duplicates the Number layer** (§6).
 
-### 5.2 Symbols (R middle hold) — *new layer; Corne currently uses combos*
+### 5.2 Symbols (R-middle "E" hold) — *new layer; replaces most symbol combos*
 ```
- AT     GRAVE  LPAR   RPAR   MINUS       PG_UP  HOME   UP     END    ·
- DLLR   PIPE   LBKT   RBKT   BSLH        PG_DN  LEFT   ·      RIGHT  ·
+ AT     GRAVE  LPAR   RPAR   MINUS       CARET  PLUS   STAR   AMPS   HASH
+ DLLR   PIPE   LBKT   RBKT   BSLH        UNDER  ·      FSLH   PRCNT  ·
  ·      TILDE  LBRC   RBRC   EQUAL       ·      HYP(TAB) HYP(TAB) ·   ·
                     thumbs: ·  ·  ·  ·
 ```
-- Left = symbol block. Right = a second nav cluster + two Hyper+Tab keys
-  (app/window switching). urob's combo-based symbols still exist; having a real
-  Symbols layer is additive (open item §6 — keep combos too, or retire some?).
+- Left = the Voyager symbol block, unchanged: `@ \` ( ) -`, `$ | [ ] \`,
+  `~ { } =`.
+- Right = the eight previously combo-only symbols folded in
+  (`^ + * & # / _ %`), placed roughly at their old combo columns. **This
+  replaces the Voyager Symbols layer's right-hand nav cluster** (which only
+  duplicated the Nav layer); the two Hyper+Tab app-switch keys are kept on the
+  bottom row.
+- Consequence: nearly every symbol combo in `combos.dtsi` is now retired (§6.3) —
+  the Symbols layer becomes the single home for symbols.
 
 ### 5.3 Number (L index hold)
 ```
@@ -238,9 +244,9 @@ Codes below are translated to ZMK. `·` = transparent. Grids are the Corne's
    - **Keep:** `ldr`, `ldrsh` (leader — not replaced); `cut`/`copy`/`paste` and
      `del` (still handy on base even though also on Nav) — keep unless you'd
      rather thin further; the HRM-overlap 8-arg combo machinery stays.
-   - *Not in the Voyager Symbols layer, currently combo-only:* `hash`, `prcnt`,
-     `caret`, `plus`, `star`, `amps`, `under`, `fslh`. Decide per-symbol whether
-     to keep the combo or add it to the Symbols layer (which has open slots).
+   - *Previously combo-only symbols — now folded INTO the Symbols layer (§5.2)
+     and their combos retired:* `hash`, `prcnt`, `caret`, `plus`, `star`, `amps`,
+     `under`, `fslh`. (Decided 2026-06-14: fold in rather than keep as combos.)
    - Retiring combos may lower `CONFIG_ZMK_COMBO_MAX_COMBOS_PER_KEY` /
      `MAX_KEYS_PER_COMBO`; re-derive and update `corne.conf` (see CLAUDE.md).
 
