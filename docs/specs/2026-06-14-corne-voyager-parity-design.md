@@ -217,23 +217,41 @@ Codes below are translated to ZMK. `·` = transparent. Grids are the Corne's
 
 ---
 
-## 6. Open items for review
+## 6. Decisions
 
-1. **Sticky shift primitive** — plain `&sk LSHFT` (literal Voyager match) vs keep
-   urob's `magic_shift` (sticky + repeat + caps-word) on the L-inner thumb.
-2. **Hold-tap timing** — urob's tuned settings (recommended) vs literal QMK
-   defaults for closest Voyager feel.
-3. **Nav numpad vs Number layer** — Nav's right hand duplicates Number. Port
-   faithfully (both have it) or strip the numpad from Nav?
-4. **Symbols layer vs existing combos** — `combos.dtsi` already provides symbols.
-   Add the Symbols layer alongside (redundant but matches Voyager), or
-   consolidate?
-5. **Function F7-Ctrl** and **Q double-tap-Gui** — minor Voyager details; keep or
-   drop.
-6. **SYS layer** — urob reaches bootloader/BT/reset via a conditional SYS layer.
-   The Voyager scheme has no equivalent. Keep urob's SYS (and how is it reached
-   once thumbs are flat)? Proposed: keep a SYS layer, reached by a combo or a
-   conditional-layer of two homerow holds. **Needs a decision.**
+**Resolved (2026-06-14):**
+
+1. **SYS layer — KEEP, reached by a combo of the two outer thumbs**
+   (Esc + Tab, i.e. `LH2 + RH2`). Bound to a momentary layer so bootloader / BT /
+   reset stay reachable once the thumbs are flat. Cross-hand outer-thumb combo is
+   unlikely to misfire.
+2. **Sticky shift — KEEP `magic_shift`** (sticky + tap-repeat + caps-word) on the
+   L-inner thumb, rather than a plain `&sk LSHFT`. More capable, no loss of feel.
+3. **Symbols layer — ADD it and RETIRE the now-redundant combos.** The Symbols
+   layer (and the thumbs/holds) make a chunk of `combos.dtsi` duplicative.
+   Proposed retirement list (confirm during planning):
+   - *Symbol combos covered by the Symbols layer:* `at`, `grave`, `dllr`, `pipe`,
+     `bslh`, `tilde`, `equal`, `minus`, `lpar`, `rpar`, `lbkt`, `rbkt`, `lbrc`,
+     `rbrc` (and `lt`/`gt` which were NAV-only paren morphs).
+   - *Functional combos now duplicated by thumbs/layers:* `esc` (spare thumb),
+     `tab` (spare thumb), `bspc` (R-mid thumb), `mouse` (S-hold layer).
+   - **Keep:** `ldr`, `ldrsh` (leader — not replaced); `cut`/`copy`/`paste` and
+     `del` (still handy on base even though also on Nav) — keep unless you'd
+     rather thin further; the HRM-overlap 8-arg combo machinery stays.
+   - *Not in the Voyager Symbols layer, currently combo-only:* `hash`, `prcnt`,
+     `caret`, `plus`, `star`, `amps`, `under`, `fslh`. Decide per-symbol whether
+     to keep the combo or add it to the Symbols layer (which has open slots).
+   - Retiring combos may lower `CONFIG_ZMK_COMBO_MAX_COMBOS_PER_KEY` /
+     `MAX_KEYS_PER_COMBO`; re-derive and update `corne.conf` (see CLAUDE.md).
+
+**Minor — default unless you say otherwise:**
+
+4. **Hold-tap timing** — use urob's tuned settings (`balanced`,
+   `require-prior-idle-ms`, positional `hold-trigger-key-positions`), not literal
+   QMK defaults. Strictly fewer misfires; no meaningful feel loss.
+5. **Nav numpad** — Nav's right hand duplicates the Number layer on the Voyager;
+   port faithfully (keep both) unless you want it stripped from Nav.
+6. **Function F7-Ctrl** and **Q double-tap-Gui** — skip both (negligible value).
 
 ---
 
