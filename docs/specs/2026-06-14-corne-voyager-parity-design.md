@@ -55,7 +55,7 @@ Two Voyager features physically cannot carry onto a Corne 5-column:
 ```
  Q    W⌃   F    P⌘   B          J    L⌘   U⌥   Y⌃   '
  A    R    S    T    G⎈         M⎈   N    E    I    O
- Z⌥   X    C    D    V          K    H    ,    .    /
+ Z    X    C    D    V          K    H    ,    .    /
 
        [Esc] [Space] [⇧]   ·   [Return] [Bspc] [Tab]
 ```
@@ -66,7 +66,6 @@ Two Voyager features physically cannot carry onto a Corne 5-column:
 |-----|--------|------|
 | W | L ring (top) | Left Ctrl |
 | P | L index (top) | Left Gui |
-| Z | L pinky (bottom) | Left Alt |
 | G | L inner-index (home) | Meh (Ctrl+Alt+Shift) |
 | L | R index (top) | Right Gui |
 | U | R middle (top) | Right Alt |
@@ -76,8 +75,10 @@ Two Voyager features physically cannot carry onto a Corne 5-column:
 Notes:
 - **No Shift on the alphas** — Shift comes only from the thumbs (§3.3). This
   matches the Voyager exactly.
-- The left/right mod sets are *not* mirror images (left: Ctrl/Gui on top,
-  Alt on bottom; right: Gui/Alt/Ctrl all on top). Replicated as-is.
+- The left/right mod sets are *not* mirror images (left: Ctrl/Gui on top, no
+  dedicated Alt; right: Gui/Alt/Ctrl all on top). Replicated as-is. Alt comes
+  from the right hand (`U`) or the Meh holds. (`Z`=Alt removed 2026-06-14, per
+  user; will also be removed on the Voyager.)
 - Optional Voyager detail: **Q double-tap → Gui**. Low value; **proposed: skip**
   (flag if you want it).
 
