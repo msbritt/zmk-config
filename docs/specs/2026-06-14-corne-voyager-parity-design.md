@@ -19,8 +19,10 @@ Source of truth for the Voyager layout: Oryx layout `g7Y34`
 
 The Voyager **inverts** urob's core idea:
 
-- **Mods live off the homerow** (top/bottom rows), as tap/hold mod-taps.
-- **Layers live on the homerow** (`MO` momentary on hold).
+- **Mods live on the top row** (Ctrl/Alt/Gui per hand) plus **Meh on the
+  inner-index home keys** (`G`/`M`) — i.e. off the *main* homerow positions, as
+  tap/hold mod-taps.
+- **The main homerow keys are layer launches** (`MO` momentary on hold).
 - **Thumbs are flat keys** (Space / sticky-Shift / Return / Backspace).
 
 Two Voyager features physically cannot carry onto a Corne 5-column:
@@ -38,7 +40,8 @@ Two Voyager features physically cannot carry onto a Corne 5-column:
 ## 2. Scope
 
 **In scope (now):**
-- New base layer: mods on top/bottom rows, layer-launches on homerow, flat thumbs.
+- New base layer: mods on the top row (+ Meh on inner-index), layer-launches on
+  the homerow, flat thumbs.
 - Thumb keys matched to the Voyager (plus the 2 spare-thumb decisions).
 - Seven layers reachable from the homerow holds, with contents ported from the
   Voyager: **Nav, Symbols, Number, Mouse, Function, Media, iTerm2**.
@@ -53,32 +56,34 @@ Two Voyager features physically cannot carry onto a Corne 5-column:
 ## 3. Base layer
 
 ```
- Q    W⌃   F    P⌘   B          J    L⌘   U⌥   Y⌃   '
+ Q    W⌃   F⌥   P⌘   B          J    L⌘   U⌥   Y⌃   '
  A    R    S    T    G⎈         M⎈   N    E    I    O
  Z    X    C    D    V          K    H    ,    .    /
 
        [Esc] [Space] [⇧]   ·   [Return] [Bspc] [Tab]
 ```
 
-### 3.1 Modifiers (replicated exactly, including the Voyager's asymmetry)
+### 3.1 Modifiers (symmetric: Ctrl/Alt/Gui on the top row, Meh on inner-index)
 
 | Key | Finger | Hold |
 |-----|--------|------|
 | W | L ring (top) | Left Ctrl |
+| F | L middle (top) | Left Alt |
 | P | L index (top) | Left Gui |
 | G | L inner-index (home) | Meh (Ctrl+Alt+Shift) |
-| L | R index (top) | Right Gui |
-| U | R middle (top) | Right Alt |
 | Y | R ring (top) | Right Ctrl |
+| U | R middle (top) | Right Alt |
+| L | R index (top) | Right Gui |
 | M | R inner-index (home) | Meh (Ctrl+Alt+Shift) |
 
 Notes:
 - **No Shift on the alphas** — Shift comes only from the thumbs (§3.3). This
   matches the Voyager exactly.
-- The left/right mod sets are *not* mirror images (left: Ctrl/Gui on top, no
-  dedicated Alt; right: Gui/Alt/Ctrl all on top). Replicated as-is. Alt comes
-  from the right hand (`U`) or the Meh holds. (`Z`=Alt removed 2026-06-14, per
-  user; will also be removed on the Voyager.)
+- The two hands now **mirror**: ring = Ctrl, middle = Alt, index = Gui on each
+  top row, with Meh on each inner-index home key. (This diverges from the
+  Voyager base, which had Alt on left-pinky `Z` and no left Alt on `F`; per user
+  on 2026-06-14, `Z`=Alt removed and `F`=Alt added — also to be mirrored on the
+  Voyager.)
 - Optional Voyager detail: **Q double-tap → Gui**. Low value; **proposed: skip**
   (flag if you want it).
 
@@ -115,9 +120,8 @@ Four inner thumbs = the Voyager's four thumbs; two outer thumbs = spare.
   thumb presses, relocate it to a combo (agreed fallback).
 - This **retires** the current Corne thumb behaviors `&smart_mouse` (Mouse now
   lives on the S-hold) and `&bs_del` (Backspace is the R-mid thumb).
-- L-inner Shift = sticky/one-shot shift (Voyager `OSM MOD_LSFT`). ZMK `&sk LSHFT`
-  is the closest primitive; whether to keep urob's fancier `magic_shift`
-  (sticky+repeat+caps-word) here is an open item (§6).
+- L-inner Shift = urob's `magic_shift` (sticky + tap-repeat + caps-word), kept
+  per §6.2 — it covers the Voyager's `OSM MOD_LSFT` sticky behavior and more.
 
 ---
 
@@ -135,8 +139,9 @@ Almost every non-thumb key on the home row (layer-hold) and the eight mod keys
   proven on this firmware and reduce misfires. This is a *feel* deviation from
   the Voyager's QMK defaults but should be strictly better; flag if you'd rather
   match QMK timing literally. (Open item §6.)
-- Mods on the **top/bottom alpha rows** are more roll-prone than homerow; the
-  positional `hold-trigger-key-positions` tuning matters more here.
+- The six **top-row** mod-taps (`W/F/P`, `Y/U/L`) are more roll-prone than the
+  homerow; the positional `hold-trigger-key-positions` tuning matters more here.
+  The Meh keys (`G`/`M`) sit on the homerow's inner-index.
 
 ---
 
