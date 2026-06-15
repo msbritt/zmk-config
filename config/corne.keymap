@@ -1,9 +1,9 @@
 #define CONFIG_WIRELESS
 
 // Map the cross-board base layer onto the Corne's physical layout.
-// Outer thumbs: smart-mouse (left) and backspace/delete (right).
+// Outer thumbs: Esc (left) and Tab (right); together they combo to the SYS layer.
 #define ZMK_BASE_LAYER(name, LT, RT, LM, RM, LB, RB, LH, RH)                   \
-    ZMK_LAYER(name, LT RT LM RM LB RB &smart_mouse LH RH &bs_del)
+    ZMK_LAYER(name, LT RT LM RM LB RB &kp ESC LH RH &kp TAB)
 
 #include "zmk-helpers/key-labels/36.h"
 #include "base.keymap"
