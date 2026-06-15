@@ -71,19 +71,25 @@ Two Voyager features physically cannot carry onto a Corne 5-column:
 | F | L middle (top) | Left Alt |
 | P | L index (top) | Left Gui |
 | G | L inner-index (home) | Meh (Ctrl+Alt+Shift) |
-| Y | R ring (top) | Right Ctrl |
-| U | R middle (top) | Right Alt |
-| L | R index (top) | Right Gui |
+| Y | R ring (top) | Left Ctrl |
+| U | R middle (top) | Left Alt |
+| L | R index (top) | Left Gui |
 | M | R inner-index (home) | Meh (Ctrl+Alt+Shift) |
 
 Notes:
 - **No Shift on the alphas** — Shift comes only from the thumbs (§3.3). This
   matches the Voyager exactly.
-- The two hands now **mirror**: ring = Ctrl, middle = Alt, index = Gui on each
-  top row, with Meh on each inner-index home key. (This diverges from the
-  Voyager base, which had Alt on left-pinky `Z` and no left Alt on `F`; per user
-  on 2026-06-14, `Z`=Alt removed and `F`=Alt added — also to be mirrored on the
-  Voyager.)
+- Both hands carry the same positional layout: ring = Ctrl, middle = Alt, index
+  = Gui on each top row, with Meh on each inner-index home key. (This diverges
+  from the Voyager base, which had Alt on left-pinky `Z` and no left Alt on `F`;
+  per user on 2026-06-14, `Z`=Alt removed and `F`=Alt added — also to be applied
+  on the Voyager.)
+- **All mods send the LEFT-side code** (the right hand uses `LCTRL`/`LALT`/`LGUI`
+  too, not `R*`). Decided 2026-06-14: on macOS/visionOS L/R mods are equivalent,
+  there's no AltGr to worry about, and all-left stays portable to Win/Linux and
+  simplifies the keymap. So the implementation does **not** use urob's `&hmr`
+  right-mod variants — both hands map onto a single left-mod hold-tap set. Meh
+  and Hyper are already left-side stacks.
 - Optional Voyager detail: **Q double-tap → Gui**. Low value; **proposed: skip**
   (flag if you want it).
 
